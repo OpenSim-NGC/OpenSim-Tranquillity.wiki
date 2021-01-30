@@ -1,0 +1,3 @@
+The OpenSim-NGC project team welcomes contributions into OpenSim-Sasquatch.  We follow a well defined devel;opment process that emphasizes curation of the code and, along with testing should provide a high quality result.  The development process we follow for changes/features is described here.
+
+...
