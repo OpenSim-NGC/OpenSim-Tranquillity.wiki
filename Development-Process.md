@@ -10,8 +10,9 @@ Gitflow utilizes the core feature of Git, which is the power of branches. In thi
 
 2. **Develop** — Derived from the main branch, the development branch serves as a branch for integrating different features planned for an upcoming release. This branch may or may not be as stable as the main branch. It is where developers collaborate and merge feature branches.
 
-Note: The previous two branches are the starting points for any project. They are very important and should be protected against accidental deletion until the project is better defined. Only authorized leads or project owners should be given the responsibility to merge changes from other branches—such as the feature branch, which we’ll discuss later—to the develop or main branches.
-Apart from those two primary branches, there are other branches in the workflow:
+> Note: The previous two branches are the starting points for any project. They are very important and should be protected against accidental deletion until the project is better defined. Only authorized leads or project owners should be given the responsibility to merge changes from other branches—such as the feature branch, which we’ll discuss later—to the develop or main branches.
+
+> Apart from those two primary branches, there are other branches in the workflow:
 
 3. **Feature** — This derives from the develop branch and is used to develop features.
 
