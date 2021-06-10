@@ -78,6 +78,7 @@ Required by Spandsp
  ./configure
  make -j
  sudo make install
+```
 
 ### [sofia-sip](https://github.com/freeswitch/sofia-sip)
 ```bash
