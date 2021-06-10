@@ -1,14 +1,14 @@
 # Introduction 
-[https://freeswitch.com/ FreeSWITCH] is a voice service that can be used with [http://opensimulator.org/wiki/Main_Page Opensimulator]. Until recently it has been a little-used option; however, with the announcement that Vivox support for opensimulator is coming to an end, it is one of the alternative options. This page is not complete, the compilation works, and the plugin states it's active in the console. Additionally in the viewer in the voice preferences voice can be tested successfully. However, neither local nor IM voice chat buttons are enabled.
+[FreeSWITCH](https://freeswitch.com/) is a voice service that can be used with [http://opensimulator.org/wiki/Main_Page Opensimulator]. Until recently it has been a little-used option; however, with the announcement that Vivox support for opensimulator is coming to an end, it is one of the alternative options. This page is not complete, the compilation works, and the plugin states it's active in the console. Additionally in the viewer in the voice preferences voice can be tested successfully. However, neither local nor IM voice chat buttons are enabled.
 
 
 This page is aimed at adding to the information available for both getting a working version of FreeSwitch and configuring it for opensimulator. At the time of writing the latest release is 10.6. 
 
 # Information Sources
-* [http://opensimulator.org/wiki/Freeswitch_Module Opensimulator Wiki - FreeSwitch page]
-* [https://computingforgeeks.com/how-to-install-freeswitch-pbx-on-ubuntu/ Setup Free Switch on Ubuntu 20.04 - Computing for Geeks] - linked to from the Opensimulator Wiki
-* [https://www.programmersought.com/article/63125535268/ Freeswitch installation and Zabbix monitoring] - by [https://www.programmersought.com/ Programmer Sought]
-* [https://files.freeswitch.org/freeswitch-releases/ FreeSwitch Releases]
+* [Opensimulator Wiki - FreeSwitch page](http://opensimulator.org/wiki/Freeswitch_Module)
+* [Setup Free Switch on Ubuntu 20.04 - Computing for Geeks](https://computingforgeeks.com/how-to-install-freeswitch-pbx-on-ubuntu/)
+* [Freeswitch installation and Zabbix monitoring](https://www.programmersought.com/article/63125535268/)
+* [FreeSwitch Releases](https://files.freeswitch.org/freeswitch-releases/)
 
 # Compile And Install
 
@@ -55,7 +55,7 @@ The packages listed are a combination of those found so far after starting from 
 
    sudo apt install build-essential autoconf cmake libtool pkg-config libcurl4-openssl-dev python-pycurl python3-pycurl libtiff-dev libaudiofile-dev fftw-dev sqlite3 libsqlite3-dev libpcre3-dev speex libspeex-dev libspeexdsp-dev libldns-dev nasm libavformat-dev libswscale-dev liblua5.3-dev libpq-dev libx11-dev libfreetype-dev libssl-dev uuid uuid-dev git unzip libedit-dev libopus-dev libsndfile-dev
 
-### [https://github.com/fltk/fltk Fltk]
+### [fltk](https://github.com/fltk/fltk)
 Required by Spandsp
 
  git clone https://github.com/fltk/fltk.git
@@ -64,7 +64,7 @@ Required by Spandsp
  make
  sudo make install
 
-### [https://github.com/freeswitch/spandsp Spandsp]
+### [Spandsp](https://github.com/freeswitch/spandsp)
 
  git clone https://github.com/freeswitch/spandsp
  cd spandsp
@@ -73,7 +73,7 @@ Required by Spandsp
  make -j
  sudo make install
 
-### [https://github.com/freeswitch/sofia-sip sofia-sip]
+### [sofia-sip](https://github.com/freeswitch/sofia-sip)
 
  git clone https://github.com/freeswitch/sofia-sip
  cd sofia-sip
@@ -82,16 +82,14 @@ Required by Spandsp
  make
  sudo make install
 
-### [https://github.com/signalwire/libks.git libks]
-<syntaxhighlight lang="Bash" line>
-git clone https://github.com/signalwire/libks.git
-cd libks
-cmake .
-make 
-sudo make install
-</syntaxhighlight>
+### [libks](https://github.com/signalwire/libks.git)
+ git clone https://github.com/signalwire/libks.git
+ cd libks
+ cmake .
+ make 
+ sudo make install
 
-### [https://github.com/signalwire/signalwire-c.git Signalwire]
+### [Signalwire](https://github.com/signalwire/signalwire-c.git)
 
  git clone https://github.com/signalwire/signalwire-c.git
  cd signalwire-c
