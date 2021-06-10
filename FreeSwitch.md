@@ -219,40 +219,38 @@ added the following contents and save
  
  [Install]
  WantedBy=multi-user.target
-
-start the service
- 
- sudo systemctl start freeswitch.service
-
-check its working with
- sudo systemctl status freeswitch.service
-
-enable the service so it starts each time at boot
- sudo systemctl enable freeswitch.service
-
 ```
 
-
+start the service
+```bash
+ sudo systemctl start freeswitch.service
+```
+ 
+check its working with
+```bash
+ sudo systemctl status freeswitch.service
+```
+ 
+enable the service so it starts each time at boot
+```bash
+ sudo systemctl enable freeswitch.service
+```
 
 ## Configure Opensimulator
 Grid Mode
 In grid mode, [FreeSwitchVoice] in OpenSim.ini and [FreeswitchService] in Robust.ini or Robust.HG.ini need to be configured. Configurations details are shown in both OpenSim.ini.example, Robust.ini.example and Robust.HG.ini.example. Here is an example configuration for OpenSim.ini.
 
 opensim.ini
-
- [FreeSwitchVoice]
+```ini
+[FreeSwitchVoice]
  Enabled = true
  LocalServiceModule = OpenSim.Services.Connectors.dll:RemoteFreeswitchConnector
  FreeswitchServiceURL = "${Const|BaseUrl}:${Const|FreeSwitchPort}/fsapi"
-
+```
 
 Add for Robust.ini/Robust.HG.ini
-
+```ini
  [FreeswitchService]
  LocalServiceModule = OpenSim.Services.FreeswitchService.dll:FreeswitchService
  ServerAddress = "${Const|FreeswitchURL}"
-
-
-```bash
-
 ```
