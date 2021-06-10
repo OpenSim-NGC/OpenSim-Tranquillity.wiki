@@ -1,6 +1,23 @@
 # Introduction 
 [FreeSWITCH](https://freeswitch.com/) is a voice service that can be used with [http://opensimulator.org/wiki/Main_Page Opensimulator]. Until recently it has been a little-used option; however, with the announcement that Vivox support for opensimulator is coming to an end, it is one of the alternative options. This page is not complete, the compilation works, and the plugin states it's active in the console. Additionally in the viewer in the voice preferences voice can be tested successfully. However, neither local nor IM voice chat buttons are enabled.
 
+# **Current Issues**
+The Debian repository has no release candidate so we are forced to try and compile. Most of these issues have bug reports and are apparently ok if FreeSWITCH is installed from the Debian repository. 
+## Issues
+
+```bash
+ 2021-06-10 18:00:32.902254 [CRIT] switch_loadable_module.c:1785 Error Loading module /usr/local/freeswitch/mod/mod_xml_curl.so
+**/usr/local/freeswitch/mod/mod_xml_curl.so: cannot open shared object file: No such file or directory**
+```
+
+```bash
+ 2021-06-10 18:00:32.916854 [ERR] sofia.c:5158 Invalid ext-rtp-ip
+```
+
+```bash
+ [CRIT] switch_loadable_module.c:1785 Error Loading module /usr/local/freeswitch/mod/mod_siren.so
+**/usr/local/freeswitch/mod/mod_siren.so: cannot open shared object file: No such file or directory**
+```
 
 This page is aimed at adding to the information available for both getting a working version of FreeSwitch and configuring it for opensimulator. At the time of writing the latest release is 10.6. 
 
