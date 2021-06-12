@@ -2,15 +2,9 @@
 [FreeSWITCH](https://freeswitch.com/) is a voice service that can be used with [http://opensimulator.org/wiki/Main_Page Opensimulator]. Until recently it has been a little-used option; however, with the announcement that Vivox support for opensimulator is coming to an end, it is one of the alternative options. This page is not complete, the compilation works, and the plugin states it's active in the console. Additionally in the viewer in the voice preferences voice can be tested successfully. However, neither local nor IM voice chat buttons are enabled.
 
 # Debian - Buster - Best Progress
-[Debian Buster Apt Install](https://freeswitch.org/confluence/display/FREESWITCH/Debian+10+Buster)
-xml_curl still fails arguing about
+[ERR] mod_xml_curl.c:313 Error Parsing Result! [http://serverurl:8004/api/freeswitch-config]
 
-```bash
- 2021-06-10 20:28:33.546435 [ERR] mod_xml_curl.c:468 Binding has no URL!
- 2021-06-10 20:28:33.546471 [CRIT] switch_loadable_module.c:1785 Error Loading module /usr/lib/freeswitch/mod/mod_xml_curl.so
- **Module load routine returned an error**
-```
- Opensim still does not even connect but I suspect this is down to the xml_curl
+ Opensim still does not even connect but I suspect this is down to the error above I assume. 
 
 # **Current Issues - Ubuntu**
 The Debian repository has no release candidate so we are forced to try and compile. Most of these issues have bug reports and are apparently ok if FreeSWITCH is installed from the Debian repository. 
@@ -37,6 +31,7 @@ This page is aimed at adding to the information available for both getting a wor
 * [Setup Free Switch on Ubuntu 20.04 - Computing for Geeks](https://computingforgeeks.com/how-to-install-freeswitch-pbx-on-ubuntu/)
 * [Freeswitch installation and Zabbix monitoring](https://www.programmersought.com/article/63125535268/)
 * [FreeSwitch Releases](https://files.freeswitch.org/freeswitch-releases/)
+* [10-year-old config information from Ao Austin](http://openvce.net/resources/downloads/freeswitch-for-opensim-readme.html)
 
 # Compile And Install
 
