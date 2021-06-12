@@ -4,7 +4,7 @@
 # Debian - Buster - Best Progress
 [ERR] mod_xml_curl.c:313 Error Parsing Result! [http://serverurl:8004/api/freeswitch-config]
 
- Opensim still does not even connect but I suspect this is down to the error above I assume. 
+ Opensim still does not even connect but I suspect this is down to the error above I assume. The opensim wiki page about free switch states this can be ignored. However the other bits it states you should expect to see in the console are not happening in either the region or robust console. 
 
 # **Current Issues - Ubuntu**
 The Debian repository has no release candidate so we are forced to try and compile. Most of these issues have bug reports and are apparently ok if FreeSWITCH is installed from the Debian repository. 
