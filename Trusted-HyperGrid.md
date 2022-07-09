@@ -25,3 +25,7 @@ Ultimately this isn't about technology.  We may bring technology to bear to help
 * Report possible infringement of my content when improper use is noted.
 * Defend my intellectual property right when required
 * Make my intellectual property available to customers using a permission system that identifies how it may be used including whether it can be exported off grid.
+
+# As a _Grid User_ I want to:
+* Know that content is legitimate
+* Know whether an item is allowed to leave the grid (the export flag is set)
