@@ -32,8 +32,8 @@ CA - Personal Information Protection and Electronic Documents Act (PIPEDA)
 EU - Digital Services Act  
 UK - Computer Misuse Act  
 US - Computer Fraud and Abuse Act  
-US - Health Insurance Portability and Accountability Act  
-US - Family Education Rights & Privacy Act  
+US - Health Insurance Portability and Accountability Act (HIPAA)  
+US - Family Education Rights & Privacy Act (FERPA)  
 
 ## Virtual Currency Money Transmission:
 
