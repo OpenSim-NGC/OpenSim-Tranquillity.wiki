@@ -1,4 +1,4 @@
-# General Reference List of Laws Statutes Regulations Impacting Online Service Providers Grid Owners Content Creators Grid Users by Country/Union
+# General Reference List of Laws/Statutes/Regulations Impacting Online Service Providers Grid Owners/Content Creators/Grid Users by Country/Union
 *Note: Agreement to Terms of Service typically includes legal jurisdiction. If absent from the terms or if terms do not exist, legal ambiguities may exist that place an online service provider at risk. This general reference list is not legal advice nor is it a substitute for legal consultations regarding terms of service, changes in laws/statutes/regulations, or any liabilities associated with compliance. If you need legal assistance, consult a lawyer. Hyperlinks are not provided since these are subject to change outside the scope of this project.*
 
 ## Intellectual Property:
