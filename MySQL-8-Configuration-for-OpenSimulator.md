@@ -37,10 +37,10 @@ CREATE USER '_**DatabaseUserName**_'@'localhost'IDENTIFIED WITH mysql_native_pas
 Replace the bold italic text with your details.  
 
 ## Create A database that uses this user
-```
+
 CREATE DATABASE _**DatabaseName**_;
 GRANT ALL PRIVILEGES ON _**DatabaseName**_ TO '_**DatabaseUser**_'@'localhost';
-```
+
 
 DatabaseName and Database user should be substituted for the values created above. 
 Replace the bold italic text with your details. 
