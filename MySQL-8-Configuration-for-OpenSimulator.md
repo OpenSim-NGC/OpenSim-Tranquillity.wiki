@@ -31,12 +31,12 @@ Even though MySql is now set to use Native Password by default, it is still nece
 ```mysql -u root -p```
 
 
-# Create a user 
+## Create a user 
 CREATE USER '**Database User Name**'@'localhost'IDENTIFIED WITH mysql_native_password BY '**New Password for this user**';
 
 Everything inside, including the double asterisk, should be replaced with your information. 
 
-# Create A database that uses this user
+## Create A database that uses this user
 ```
 CREATE DATABASE **DatabaseName**;
 GRANT ALL PRIVILEGES ON DatabaseName.* TO 'DatabaseUser'@'localhost';
