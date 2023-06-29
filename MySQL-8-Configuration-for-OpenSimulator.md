@@ -32,16 +32,16 @@ Even though MySql is now set to use Native Password by default, it is still nece
 
 
 ## Create a user 
-CREATE USER '**Database User Name**'@'localhost'IDENTIFIED WITH mysql_native_password BY '**New Password for this user**';
+CREATE USER '_**DatabaseUserName**_'@'localhost'IDENTIFIED WITH mysql_native_password BY '_**DatabaseUserPassword**_';
 
-Everything inside, including the double asterisk, should be replaced with your information. 
+Replace the bold italic text with your details.  
 
 ## Create A database that uses this user
 ```
-CREATE DATABASE **DatabaseName**;
-GRANT ALL PRIVILEGES ON DatabaseName.* TO 'DatabaseUser'@'localhost';
+CREATE DATABASE _**DatabaseName**_;
+GRANT ALL PRIVILEGES ON _**DatabaseName**_ TO '_**DatabaseUser**_'@'localhost';
 ```
 
 DatabaseName and Database user should be substituted for the values created above. 
-
+Replace the bold italic text with your details. 
 
