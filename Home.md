@@ -33,7 +33,7 @@ OpenSimulator is getting more stable over time but is still a high complex softw
 
 OpenSimulator is an [http://en.wikipedia.org/wiki/Open_source open source] project, and is powered by the community members that devote time and energy to the effort.  There are many ways to participate and contribute to the community:
 * Participate via [[Discord]].  There are channels for users and developers.
-* Participate via the [[Discussion]] section on Github.
-* [[Contribute to this wiki|WikiStructure]], making the OpenSimulator documentation even better.
+* Participate via the [[Discussion]](https://github.com/orgs/OpenSim-NGC/discussions) section on Github.
+* [[Contribute to this wiki|WikiStructure]], making the OpenSimulator NGC documentation even better.
 * Report [[bugs]] or submit code to project via a [[pull request]]. If you're submitting code, please read through the [[Contributions Policy]] before starting.
 * Participate to open content creation for OpenSimulator. More details at [[Artist Home]].
