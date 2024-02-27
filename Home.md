@@ -18,7 +18,6 @@ OpenSimulator can be used to simulate virtual environments similar to [http://ww
 * Supports realtime, simulator side, Physics Simulation.
 * Supports clients that create 3D content in real time. 
 * Supports inworld scripting using LSL/OSSL.
-* Provides unlimited ability to customize virtual world applications through the use of [[IRegionModule|scene modules]].
 
 **Running an OpenSimulator-Based World**
 
