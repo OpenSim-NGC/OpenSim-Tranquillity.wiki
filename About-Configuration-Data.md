@@ -101,9 +101,11 @@ console = "rest"
 
 This data is an ad-hoc XML schema. There is no XML declaration. So there is no `<?xml version="1.0" ?>` line at the top of the file.
 
-The root element is `<Nini>`. Sections are in `<Section>` elements. The value of the `Name` attribute is the section name.
+The root element is `<Nini>`. 
 
-Properties are in `<Key>` elements. The value of the `Name` is the property name. The value of the `Value` attribute is the property value.
+Sections are in `<Section>` elements. The value of the `Name` attribute is the section name. All sections are direct children of the `<Nini>` element. There is no nesting of sections.
+
+Properties are in `<Key>` elements. The value of the `Name` is the property name. The value of the `Value` attribute is the property value. All `<Key>` elements are children of a `<Section>` element. There are no free-floating properties, all have to belong to a section.
 
 Comments are standard XML comments.
 
