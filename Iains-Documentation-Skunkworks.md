@@ -1,5 +1,3 @@
-# Iain's Documentation Skunkworks
-
 So, I'm, uh, Iain. I've been around SL since fall 2007. Followed friends to Kitely in 2013. I was interested in trying to figure out how OpenSim works and maybe help out way back when it was somewhat newer, but was scared off that I didn't know C# and it looked like a big blob of code.
 
 A little while ago, I inherited a web app, Java on Spring Framework, and stuff, which is now 120KLOC of Java and JavaScript. So NGC isn't so scary anymore, lol. And C# has a lot in common with Java, at least in concepts if not syntax.
