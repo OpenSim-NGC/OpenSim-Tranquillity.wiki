@@ -1,5 +1,3 @@
-# About Configuration Data
-
 NGC takes configuration data from two possible sources:
 
 * Text files in the local filesystem. They are in the INI file format.
