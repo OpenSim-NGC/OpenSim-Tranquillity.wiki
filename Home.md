@@ -28,6 +28,10 @@ OpenSimulator can be used to simulate virtual environments similar to [http://ww
 * [[Server Commands]]
 * [[Frequently Asked Questions]]
 
+**Documentation Skunkworks**
+
+Some guy who was a ferret in SL has been slinking through the source code, collecting random socks and shiny things. You can visit his hoard at [[Iains Documentation Skunkworks]]. It's small right now (his sekrit stash is bigger but isn't ready for public reading yet) but will grow. Stay tuned!
+
 **Participating in the OpenSimulator Community**
 
 OpenSimulator is an [http://en.wikipedia.org/wiki/Open_source open source] project, and is powered by the community members that devote time and energy to the effort.  There are many ways to participate and contribute to the community:
