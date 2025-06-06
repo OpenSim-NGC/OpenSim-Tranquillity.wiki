@@ -35,3 +35,7 @@ This list of pages will grow as I dig through the source and document what I fin
 [[About Configuration Data]]
 
 An intro to configuration files/streams. On local disk they are INI files. In streams, they are XML formatted data. This doc talks about what they contain, how they are loaded, and stuff like that.
+
+[[Start The Server]]
+
+A brief note on starting the server, command line args, and where the server looks for or writes some files by default.
