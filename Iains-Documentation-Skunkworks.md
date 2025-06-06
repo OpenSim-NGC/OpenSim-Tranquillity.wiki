@@ -22,7 +22,7 @@ There will be more as I dig deeper. Other things like what URLs access what thin
 
 ## Doornail or Coffin Nail?
 
-In addition to reference material, I'm also writing expository material. I remember throwing my Mother's prized edition of _A Christmas Carol_ across the room after what felt like 500 pages of ponderous ponfication on whether the phrase "Marley was as dead as a doornail" was descriptive enough, and should we say "coffin nail" because that evokes more deadness, and blah blah blah. When I saw _Monty Python's King Arthur and the Holy Grail_ and got to the "get on with it!!!" scene at Castle Anthrax it all came back to me.
+In addition to reference material, I'm also writing expository material. I remember throwing my Mother's prized edition of _A Christmas Carol_ across the room after what felt like 500 pages of ponderous pontification on whether the phrase "Marley was as dead as a doornail" was descriptive enough, and should we say "coffin nail" because that evokes more deadness, and blah blah blah. When I saw _Monty Python's King Arthur and the Holy Grail_ and got to the "get on with it!!!" scene at Castle Anthrax it all came back to me.
 
 But... Some exposition is required. I'll be including some in the skunkworks. Information that doesn't seem to be available anywhere.
 
