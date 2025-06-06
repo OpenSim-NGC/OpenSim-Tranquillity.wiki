@@ -55,7 +55,7 @@ The library used by NGC (called [Nini](https://github.com/bmatzelle/nini)) suppo
 
 > **Warning:** As of this writing (June 5, 2025) if you have a macro that refers to a property in _this_ section (no section name plus pipe), for example `${PrivatePort}`, in a section that _does not define_ that property, the server will **crash** (tinkle).
 
-This macro facility is the reason for the `[Const]` section in the main ini files (Robust.ini and OpenSim.ini). This section is never referenced in the code, but it is used in macros throughout the rest of the configuration for things that are used repeated like, say, the private TCP/UDP port you have chosen for your server/grid on the main base URL. 
+This macro facility is the reason for the `[Const]` section in the main ini files (Robust.ini and OpenSim.ini). This section is never referenced in the code, but it is used in macros throughout the rest of the configuration for things that are used repeatedly like, say, the private TCP/UDP port you have chosen for your server/grid on the main base URL. 
 
 For example:
 
