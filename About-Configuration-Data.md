@@ -25,7 +25,7 @@ The order of properties in sections is _largely_ irrelevant. For the most part, 
 
 Any property that begins with `Include-` is an include directive. Because all properties in a section must have unique names, you need to tack something on to the name if you're having more than one include in a section.
 
-The property value is the configuration source. It is either a pathname or an URL. Relative pathnames are relative to the _pwd_. URLs must have either `http:` or `https:` as the scheme.
+The property value is the configuration source. It is either a pathname or an URL. Relative pathnames are relative to the _pwd_. [See pwd explanation](Start-The-Server#the-current-working-directory). URLs must have either `http:` or `https:` as the scheme.
 
 Local files are expected to be in the INI format. URLs are expected to point to network resources that serve up XML.
 
