@@ -39,3 +39,13 @@ An intro to configuration files/streams. On local disk they are INI files. In st
 [[Start The Server]]
 
 A brief note on starting the server, command line args, and where the server looks for or writes some files by default.
+
+## A Footnote: Extended Extended Backus-Naur Form
+
+Yes, you get two extensions for the price of one! I'll be using [Extended Backus-Naur Form](https://en.wikipedia.org/wiki/Extended_Backus%E2%80%93Naur_form) (or simply EBNF) plus a couple of extensions for some descriptions in this skunkworks.
+
+Most of the configuration and other data is simple unstructured flat text, or things "everyone knows" the format of, like URLs, but there are some bits that are not. For those, extended EBNF.
+
+EBNF is intended for flat text files, but we have Markdown here. So, literals will be **bold** and non-terminals will be _italicized_ rather than quoted for literals and inside angle brackets for non-terminals.
+
+EBNF is nearly the simplest way to describe structured text. The simplest may be [Railroad Diagrams](https://en.wikipedia.org/wiki/Syntax_diagram) AKA Syntax Diagrams which (I think) predate BNF, but EEBNF is easier to type in Markdown.
