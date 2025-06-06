@@ -47,6 +47,8 @@ Once all sources in that list have been loaded, inclusion is done.
 
 Basically this is like adding the files to a FIFO queue as they are encountered in the configuraion. Each file is added only once, so there can be no circular dependencies. If file A depends on B which depends on A, when B is read, A has already been loaded, so it is not loaded again.
 
+> **NOTE**: The contents of the included file are _not_ inserted at the point of the include directive! This means that if you have properties after the insertion point that conflict with the included file, they _may or may not_ override the included file. The _included_ file may override those properties if it is included later.
+
 ### Macros
 
 The library used by NGC (called [Nini](https://github.com/bmatzelle/nini)) supports macros. Macros are ways to substitute text, provided by a property elsewhere in the configuration. A macro invocation is a property name, inside curly braces, preceded by a dollar sign. This property name could either be a naked name, in which case it refers to a property in _this_ section, or it could be a section name and a property name separated by a pipe character, in which case it refers to a property in _the named section_.
