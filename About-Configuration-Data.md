@@ -53,7 +53,9 @@ Basically this is like adding the files to a FIFO queue as they are encountered 
 
 The library used by NGC (called [Nini](https://github.com/bmatzelle/nini)) supports macros. Macros are ways to substitute text, provided by a property elsewhere in the configuration. A macro invocation is a property name, inside curly braces, preceded by a dollar sign. This property name could either be a naked name, in which case it refers to a property in _this_ section, or it could be a section name and a property name separated by a pipe character, in which case it refers to a property in _the named section_.
 
-> **Big Honkin' Warning:** As of this writing (June 5, 2025) if you have a macro that refers to a property in _this_ section (no section name plus pipe), for example `${PrivatePort}`, in a section that _does not define_ that property, the server will **crash** (tinkle).
+> **Warning:** As of this writing (June 5, 2025) if you have a macro that refers to a property in _this_ section (no section name plus pipe), for example `${PrivatePort}`, in a section that _does not define_ that property, the server will **crash** (tinkle).
+
+This macro facility is the reason for the `[Const]` section in the main ini files (Robust.ini and OpenSim.ini). This section is never referenced in the code, but it is used in macros throughout the rest of the configuration for things that are used repeated like, say, the private TCP/UDP port you have chosen for your server/grid on the main base URL. 
 
 For example:
 
