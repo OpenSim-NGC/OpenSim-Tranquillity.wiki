@@ -32,13 +32,10 @@ For example, there seems to be an expectation in documentation in some places th
 
 This list of pages will grow as I dig through the source and document what I find. I will try hard to keep implementation details out of the mix, to an extent. I'm primarily interested in what config stuff makes the servers do, commands that various modules and plugins add to the console, and eventually what URLs are available and what they do.
 
-[[About Configuration Data]]
-
-An intro to configuration files/streams. On local disk they are INI files. In streams, they are XML formatted data. This doc talks about what they contain, how they are loaded, and stuff like that.
-
-[[Start The Server]]
-
-A brief note on starting the server, command line args, and where the server looks for or writes some files by default.
+* [[About Configuration Data]] An intro to configuration files/streams. On local disk they are INI files. In streams, they are XML formatted data. This doc talks about what they contain, how they are loaded, and stuff like that.
+* [[Start The Server]] A brief note on starting the server, command line args, and where the server looks for or writes some files by default.
+* [[Robust Configuration]] The contents of the main configuration for the Robust server. Defaults to `Robust.ini` in the _pwd_.
+* [[Robust Asset Service]] Some notes on the Asset Service loaded by the Robust server.
 
 ## A Footnote: Augmented Backus-Naur Form
 
