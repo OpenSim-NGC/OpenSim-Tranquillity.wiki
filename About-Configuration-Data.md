@@ -48,6 +48,8 @@ Once all sources in that list have been loaded, inclusion is done.
 Basically this is like adding the files to a FIFO queue as they are encountered in the configuraion. Each file is added only once, so there can be no circular dependencies. If file A depends on B which depends on A, when B is read, A has already been loaded, so it is not loaded again.
 
 > **NOTE**: The contents of the included file are _not_ inserted at the point of the include directive! This means that if you have properties after the insertion point that conflict with the included file, they _may or may not_ override the included file. The _included_ file may override those properties if it is included later.
+>
+> This can be _very_ surprising to peoples used to various systems that do file inclusions, like the C preprocessor, M4, etc, etc.
 
 ### Macros
 
