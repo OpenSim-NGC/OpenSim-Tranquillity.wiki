@@ -200,7 +200,7 @@ VoiceServiceConnector = "${Const|PrivatePort}/WebRtcVoice.dll:WebRtcVoiceServerC
 
 I took the liberty of removing FreeSwitch from the list. I tried getting that thing working, Bruce Almighty I tried. I had to hunt for multiple out-dated libraries with abandoned dependencies, and had no sweater at the end. It compiled, connected to Robust, and failed to produce sound. "Shaka, when the walls fell." Or, the more archaic "Napoleon at the bowling alley in Bill and Ted's Excellent Adventure."
 
-At the other end, the much newer WebRtcVoice is current, and the voice mixing server it depends on, Janus Gatewy, is also under active current development.
+At the other end, the much newer WebRtcVoice is current, and the voice mixing server it depends on, Janus Gateway, is also under active current development.
 
 ## `[Environment]`
 
