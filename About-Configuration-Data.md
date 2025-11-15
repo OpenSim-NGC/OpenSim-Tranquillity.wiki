@@ -92,17 +92,18 @@ In this example, the macro refers to the property earlier, and that property's v
 ## Full Loading Sequence
 
 * First, the main configuration source is loaded.
-* Includes are processed one at a time and the contents merged into the internal configuration data.
-* Macros are then expanded.
-* Finally command line switches are merged into the configuration, overriding anything in the loaded sources.
+* Includes are processed and the contents merged into the internal configuration data.
+* If there is an `[Environment]` section, process environment variables.
+* Macros are expanded.
+* Finally, command line switches are merged into the configuration, overriding anything in the loaded sources.
 
-**Note**: Because macros are processed _after_ includes, they cannot be used in include directives.
+**Note**: Because macros are processed _after_ includes, they cannot be used inside include directives.
 
 ## Data Formats
 
 Files in the local filesystem are expected to be in the [INI](https://en.wikipedia.org/wiki/INI_file) file format. This venerable configuration file format dates back into the mists of time, discovered in the depths of Colossal Cave in a room near the battery vending machine, shortly after Don Woods caused the removal of the lunch room.
 
-URLs point to network resources that are expected to provide an XML stream. This is an ad-hoc schema  that is essentially an XML-ification of the INI file format.
+URLs point to network resources that are expected to provide an XML stream. This is an ad-hoc schema that is essentially an XML-ification of the INI file format.
 
 ### INI file format
 

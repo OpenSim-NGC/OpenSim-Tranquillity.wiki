@@ -1,7 +1,7 @@
 The index of this documentation is at [[Iains Documentation Skunkworks]].
 
-***Under construction!***
-
+> ***Under construction!***
+>
 > **Note**: As of this writing, all of this information is for the Robust server. There is overlap with the OpenSim server, and this documentation will cover that in time, as work on this continues.
 
 ## Starting The Server
@@ -12,7 +12,7 @@ The other way to start the server is an executable file. In Linux it is a regula
 
 ## The Current Working Directory
 
-The current working directory, called "the _pwd_" (after the Linux `pwd` command) is important in this software. When you start the server, the directory that command is given _from_ is the _pwd_. If you have the startup in a shell script, and that script changes directory before starting the server, _that_ directory is the _pwd_, not the one you started the script from.
+The current working directory, called "the _pwd_" (after the Linux `pwd` command) is important in this software. When you start the server, the directory that command is given _from_ is the _pwd_. If you have the startup in a shell script, and that script changes directory before starting the server, _that_ directory is the _pwd_, not the one you started the script from. And also, not necessarily the directory the dll file is in.
 
 Almost all relative paths provided in the configuration are relative to the _pwd_. Default paths for things not provided are often relative to the _pwd_.
 
@@ -22,29 +22,32 @@ However, some things ignore the _pwd_ and, instead, make relative paths relative
 
 ## Configuration Source
 
-The _configuration source_ is the file or web stream that the server gets its configuration from. If the `-i --inifile` command line switch is not provided, this defaults to an INI file in the _pwd_ with the same base name as the executable. So, in a default build, it defaults to `Robust.ini` in the _pwd_.
+The _configuration source_ is the file or web stream that the server gets its configuration from. If the `-i` command line switch is not provided, this defaults to an INI file in the _pwd_ with the same base name as the executable. So, in a default build, it defaults to `Robust.ini` in the _pwd_.
 
-If the `-i --inifile` command line switch is provided, it is either an URL or a pathname. If the pathname is relative, it is relative to the _pwd_.
+If the `-i` command line switch is provided, it is either an URL or a pathname. If the pathname is relative, it is relative to the _pwd_.
 
 If the source is a file, it is expected to be in the INI file format. If it is an URL, it is expected to be an XML stream.
 
 ## Command Line Switches
 
-These can also be set in the configuration source (except for `--inifile`) in the `[Startup]` section. The command line switches override the ini file contents.
+These can also be set in the configuration source (except for `--i`) in the `[Startup]` section. The command line switches override the ini file contents.
 
-* `--inifile` (short form `-i`) Specifies where to retrieve the main configuration from. It can be a pathname for a file in the local file system, or it can be an URL.
+* `-i` Specifies where to retrieve the main configuration from. It can be a pathname for a file in the local file system, or it can be an URL.
   * If it is an URL, the _scheme_ must be `http:` or `https:`.
   * **Default:** If this switch is not specified, the default is a local file with the same name as the executable with the extension (if any) replaced by `.ini` in the _pwd_. This file is expected to be in the INI format.
-* `--prompt` (short form `-p`) This is the text of the prompt in the command console.
+* `-p` (Startup|prompt) This is the text of the prompt in the command console.
   * **Default:** If not specified, the prompt is `R.O.B.U.S.T.`
-* `--console` (short form `-c`) This is the console type. Options are `local`, `basic`, `rest`, and `mock`.
+* `-c` (Startup|console) This is the console type. Options are `local`, `basic`, `rest`, and `mock`.
   * **Default**: `local`.
-* `--logfile -l`
-* `--logconfig` (short form `-g`) The location of the Log4Net configuation.
+* `-l` (Startup|logfile)
+* `-g` (Startup|logconfig) The location of the Log4Net configuation.
   * **Default**: A file called 'Robust.dll.config' in the _pwd_.
 
 ## Environment variables
 
-If there is a section called `[Environment]` it lists environment variables to be added to the configuration. They are added to this section.
+If there is a section called `[Environment]` it lists environment variables to be added to the configuration. They are added to this section in the merged configuration.
 
-**Note**: If a property exists in this section that is not the name of an existing environment variable, it is _not_ put in the configuration! So, if you have the line `BLAH="some value"` in this section, but the `BLAH` environment variable is _not_ set, there will be **no** property named `BLAH` in the loaded config.
+All properties in this section are added to the merged configuration.
+* If an environment variable exists with that name, its value (at application initialization time) is put in the merged configuration for that property.
+* If no environment variable exists, the property's value in the merged config is the empty string.
+
