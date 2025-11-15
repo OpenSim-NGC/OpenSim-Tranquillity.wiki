@@ -15,7 +15,7 @@ Properties are key-value pairs. A _property name_ is often just the name of a pr
 
 **Note**: If two properties in two different sections have the same name, they are **not** the same property! The "port" property in section "A" is a different property from the "port" property in section "B".
 
-### Ordering of contents
+### Ordering of contents within configuration files/streams
 
 The order of sections is irrelevant.
 
@@ -25,7 +25,11 @@ The order of properties in sections is _largely_ irrelevant. For the most part, 
 
 Any property that begins with `Include-` is an include directive. Because all properties in a section must have unique names, you need to tack something on to the name if you're having more than one include in a section.
 
-The property value is the configuration source. It is either a pathname or an URL. Relative pathnames are relative to the _pwd_. [See pwd explanation](Start-The-Server#the-current-working-directory). URLs must have either `http:` or `https:` as the scheme.
+The property value is the configuration source. It is either a pathname or an URL.
+
+Relative pathnames are relative to the _pwd_. [See pwd explanation](Start-The-Server#the-current-working-directory), not the application assembly directory, not the directory of the including configuration file/stream.
+
+URLs must have either `http:` or `https:` as the scheme.
 
 Local files are expected to be in the INI format. URLs are expected to point to network resources that serve up XML.
 
@@ -35,27 +39,39 @@ Data can be included from both INI files and XML streams. XML sources can be inc
 
 #### Inclusion Sequence
 
-The configuration sources are loaded one by one. The first source loaded is the main server configuration (which could be `Robust.ini` or `OpenSim.ini` or something specified by a command line switch).
-
-After each source is loaded:
-
-* Its data is merged into the server's internal configuration. Any preexisting properties are replaced by the ones from the new source.
-* The whole configuration is scanned for include directives. For each directive found, the source (or sources) it refers to is (are) added to a list of sources-to-be-loaded if it is (they are) not already in the list.
-* The next source in that list is loaded, and around we go.
-
-Once all sources in that list have been loaded, inclusion is done.
-
-Basically this is like adding the files to a FIFO queue as they are encountered in the configuraion. Each file is added only once, so there can be no circular dependencies. If file A depends on B which depends on A, when B is read, A has already been loaded, so it is not loaded again.
-
-> **NOTE**: The contents of the included file are _not_ inserted at the point of the include directive! This means that if you have properties after the insertion point that conflict with the included file, they _may or may not_ override the included file. The _included_ file may override those properties if it is included later.
+> **NOTE:** If you are a programmer in a language that has source inclusion (e.g. `#include "file.h"` in C, or include directives in m4, etc), _note bene_ you will need antacids. Or a new keyboard and facial reconstructive surgery.
 >
-> This can be _very_ surprising to people used to various systems that do file inclusions, like the C preprocessor, M4, etc, etc.
+> The sequence in which configuration files/streams are read (and final values of properties in the merged configuration) is *not what you expect!* Configuration files/streams are **not** included at the point of the `Include-xxx` directive! They are merged in later.
+
+**Step One:**
+* The initial configuration is read in. By default this is `Robust.ini` or `OpenSim.ini` but can be overridden with the `-i` command line option.
+* This configuration's identifier (either URL or absolute pathname) is added to a newly created list.
+* A _cursor_ is set to point to this entry.
+
+**Step Two:** Include the includes. This loops until no new configuration files/streams are left on the list.
+* Add new inclusions to the include list:
+  * Scan through the _entire_ merged configuration for `Include-xxx` directives.
+  * For each directive, parse it to a single URL, a single absolute pathname, or a list of absolute pathnames (if the directive had wildcards).
+    * For each configuration identifier in that list, check if it already exists in the include list created in Step One. If it does not, add it to the end of the list.
+  * If no new configuration identifiers were added to this list, break out of Step Two.
+* Load all new inclusions:
+  * Advance the cursor. If if falls off the end, go back to the start of Step Two.
+  * Load the configuration file/stream.
+  * Merge it into the merged configuration.
+
+The order in which the files/streams are loaded _is_ fully deterministic, but you have to read _every one_ to figure out what the order is. The fact that the ordering of reading is different from every other computer language on the planet (except maybe for COBOL or JCL) can be very surprising. "But I set property X _after_ the include directive! Why is the included file overriding my setting?"
+
+If a property is specified in more than one configuration file/stream, the _last one loaded_ is the value that gets into the merged configuration.
+
+> /me hands you a towel for your face and a shopvac for your keyboard...
 
 ### Macros
 
 The library used by NGC (called [Nini](https://github.com/bmatzelle/nini)) supports macros. Macros are ways to substitute text, provided by a property elsewhere in the configuration. A macro invocation is a property name, inside curly braces, preceded by a dollar sign. This property name could either be a naked name, in which case it refers to a property in _this_ section, or it could be a section name and a property name separated by a pipe character, in which case it refers to a property in _the named section_.
 
 > **Warning:** As of this writing (June 5, 2025) if you have a macro that refers to a property in _this_ section (no section name plus pipe), for example `${PrivatePort}`, in a section that _does not define_ that property, the server will **crash** (tinkle).
+
+| Quick note (as of November 15, 2025): The develop-future branch is moving away from Nini to the regular dotnet configuration reader (Microsoft.Extensions.Configuration). I don't currently know what this means for the substitution macros.
 
 This macro facility is the reason for the `[Const]` section in the main ini files (Robust.ini and OpenSim.ini). This section is never referenced in the code, but it is used in macros throughout the rest of the configuration for things that are used repeatedly like, say, the private TCP/UDP port you have chosen for your server/grid on the main base URL. 
 
