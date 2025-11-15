@@ -58,6 +58,7 @@ Data can be included from both INI files and XML streams. XML sources can be inc
   * Advance the cursor. If if falls off the end, go back to the start of Step Two.
   * Load the configuration file/stream.
   * Merge it into the merged configuration.
+* Rinse and repeat Step Two.
 
 The order in which the files/streams are loaded _is_ fully deterministic, but you have to read _every one_ to figure out what the order is. The fact that the ordering of reading is different from every other computer language on the planet (except maybe for COBOL or JCL) can be very surprising. "But I set property X _after_ the include directive! Why is the included file overriding my setting?"
 
@@ -70,8 +71,8 @@ If a property is specified in more than one configuration file/stream, the _last
 The library used by NGC (called [Nini](https://github.com/bmatzelle/nini)) supports macros. Macros are ways to substitute text, provided by a property elsewhere in the configuration. A macro invocation is a property name, inside curly braces, preceded by a dollar sign. This property name could either be a naked name, in which case it refers to a property in _this_ section, or it could be a section name and a property name separated by a pipe character, in which case it refers to a property in _the named section_.
 
 > **Warning:** As of this writing (June 5, 2025) if you have a macro that refers to a property in _this_ section (no section name plus pipe), for example `${PrivatePort}`, in a section that _does not define_ that property, the server will **crash** (tinkle).
-
-| Quick note (as of November 15, 2025): The develop-future branch is moving away from Nini to the regular dotnet configuration reader (Microsoft.Extensions.Configuration). I don't currently know what this means for the substitution macros.
+>
+> Quick note (as of November 15, 2025): The develop-future branch is moving away from Nini to the regular dotnet configuration reader (Microsoft.Extensions.Configuration). I don't currently know what this means for the substitution macros.
 
 This macro facility is the reason for the `[Const]` section in the main ini files (Robust.ini and OpenSim.ini). This section is never referenced in the code, but it is used in macros throughout the rest of the configuration for things that are used repeatedly like, say, the private TCP/UDP port you have chosen for your server/grid on the main base URL. 
 
