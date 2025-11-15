@@ -12,7 +12,7 @@ So here we are.
 
 ## Use The Source, Luke!
 
-I have been perusing the source code to NGC, currently hotfix-0.9.3.9208, and spooling out from my ball of yarn as I go. From that, I'm putting together some findings as I go.
+I have been perusing the source code to NGC, currently 0.9.3.9333, and spooling out from my ball of yarn as I go. From that, I'm putting together some findings as I go.
 
 * INI file sections and their contents (XML too, for networked configuration).
 * Files stored/read/used by the server (eg certificates for TLS).
